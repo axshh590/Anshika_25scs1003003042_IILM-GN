@@ -1,0 +1,60 @@
+import matplotlib.pyplot as plt
+import heapq
+
+# 1) Melt Severity Score
+def melt_severity(base_temp, rise_temp, humidity, wind_speed):
+    return (rise_temp - base_temp) * 0.6 + humidity * 0.3 + wind_speed * 0.1
+
+score = melt_severity(2.0, 5.5, 60, 15)
+print("Melt Severity Score:", round(score, 2))
+
+# 2) Tourism Risk Prediction
+def tourism_risk(score):
+    if score < 10:
+        return "LOW RISK – Tourism stable"
+    elif score < 15:
+        return "MODERATE RISK – Slight decline"
+    else:
+        return "HIGH RISK – Glacier tourism will drop"
+
+print("Tourism Risk Prediction:", tourism_risk(score))
+
+# 3) Dijkstra Algorithm
+def dijkstra(graph, start):
+    distances = {node: float("inf") for node in graph}
+    distances[start] = 0
+    pq = [(0, start)]
+
+    while pq:
+        current_dist, current_node = heapq.heappop(pq)
+
+        for neighbor, weight in graph[current_node].items():
+            new_dist = current_dist + weight
+            if new_dist < distances[neighbor]:
+                distances[neighbor] = new_dist
+                heapq.heappush(pq, (new_dist, neighbor))
+
+    return distances
+
+graph = {
+    0: {1: 2, 2: 5},
+    1: {0: 2, 2: 3, 3: 4},
+    2: {0: 5, 1: 3, 3: 1},
+    3: {1: 4, 2: 1, 4: 2},
+    4: {3: 2}
+}
+
+distances = dijkstra(graph, 0)
+print("Shortest Distances From Node 0:", distances)
+
+# 4) Melt Rate Trend Plot
+years = [2018, 2019, 2020, 2021, 2022]
+melt_rates = [2.3, 2.8, 3.1, 3.5, 3.9]
+
+plt.plot(years, melt_rates, marker='o')
+plt.xlabel("Year")
+plt.ylabel("Melt Rate (m/year)")
+plt.title("Glacier Melt Rate Trend")
+plt.grid(True)
+plt.tight_layout()
+plt.show()
